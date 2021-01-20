@@ -32,10 +32,12 @@ Let's break down each of the sets of arguments in order:
 
 The filter formats for ffmpeg are describes [on ffmpeg.org](https://ffmpeg.org/ffmpeg-filters.html)
 
-In specific, we're using two filters here: `crop` and `scale`. I include them in that order, so I will crop first and then scale, but you can chain together filters however you like. Note that to chain multiple filters, we separate them by commas and quote them.
+In specific, we're using three filters here: `crop` and `scale` and `fps`. I include them in that order, so I will crop first and then scale, and then reduce the framerate, but you can chain together filters however you like. Note that to chain multiple filters, we separate them by commas and quote them.
 
 The format of crop is `width:height:x:y` where width is how wide of a box you want to crop, height is how high, and x and y are the top left coordinate of where to start cropping, where 0:0 is the top left of the video. So 1920:640:0:120 starts at (0, 120) and extracts 1920x600 from the video.
 
 The format of scale is `width:height` where width is how wide and height is how tall you want the resulting video to be. Using -2 will allow you to keep the other dimension exact and maintain the aspect ratio, so `1100:-2`. The difference between -1 and -2 is that -2 will preserve the height to the nearest multiple of 2, which is a useful feature as most video codecs do not support odd height values. Since the above crop is a 1920x600 video, scaling this down to 1100 pixels wide will produce a 1100x366 video.
+
+The format of fps is `framerate`, a number referring to how many pictures per second make up the video. Films are typically 24 frames per second, television is typically 30 frames per second, and digital video is typically 30 or 60 frames per second. Reducing the fps will make motion in the video choppier, but reduce the file size. 20 fps is a good compromise to reduce the file size without ruining the image.
 
 The desired output resolution is at least 1000 pixels wide by no more than 400 pixels tall, so this works well.
